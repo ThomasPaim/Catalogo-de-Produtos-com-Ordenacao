@@ -1,0 +1,150 @@
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #dbe2ea;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* FORMULÁRIO */
+
+form {
+    margin-top: 50px;
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    width: min(90%, 400px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: 600;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* BOTÕES */
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#btn-div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* PRODUTOS */
+
+#div-display-produtos {
+    margin: 30px auto;
+    width: min(95%, 900px);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.produto {
+    background: var(--surface);
+    padding: 1rem;
+
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+
+    transition: 0.3s ease;
+}
+
+.produto:hover {
+    transform: translateY(-4px);
+}
+
+.produto h3 {
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.produto p {
+    color: var(--text-light);
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: auto;
+    width: 100%;
+
+    background: #1e293b;
+    color: white;
+
+    padding: 30px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
