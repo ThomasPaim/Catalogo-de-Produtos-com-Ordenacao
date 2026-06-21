@@ -10,10 +10,11 @@ const descBubble = document.querySelector("#descBubble");
 const crescQuick = document.querySelector("#crescQuick");
 const descQuick = document.querySelector("#descQuick");
 
-const ordenarNome = document.querySelector("#ordenarNome")
+const ordenarNome = document.querySelector("#ordenarNome");
 
-const cresMerge = document.querySelector("#cresMerge")
-const descMerge = document.querySelector("#descMerge")
+const cresMerge = document.querySelector("#cresMerge");
+const descMerge = document.querySelector("#descMerge");
+const nomeMerge = document.querySelector("#nomeMerge");
 
 const listaProduto = [];
 
@@ -22,27 +23,27 @@ const listaProduto = [];
 // ====================================================================
 
 function receberValoresInsercaoLista() {
-    if (!inputProduto.value || !inputPreco.value) {
-        alert("Preencha todos os campos!");
-        return;
-    }
+  if (!inputProduto.value || !inputPreco.value) {
+    alert("Preencha todos os campos!");
+    return;
+  }
 
-    const produto = {
-        nome: inputProduto.value,
-        preco: Number(inputPreco.value)
-    };
+  const produto = {
+    nome: inputProduto.value,
+    preco: Number(inputPreco.value),
+  };
 
-    listaProduto.push(produto);
+  listaProduto.push(produto);
 
-    inputProduto.value = "";
-    inputPreco.value = "";
+  inputProduto.value = "";
+  inputPreco.value = "";
 
-    mostrarListaProdutosOrdenada();
+  mostrarListaProdutosOrdenada();
 }
 
 btnProduto.addEventListener("click", (event) => {
-    event.preventDefault();
-    receberValoresInsercaoLista();
+  event.preventDefault();
+  receberValoresInsercaoLista();
 });
 
 // ====================================================================
@@ -50,21 +51,20 @@ btnProduto.addEventListener("click", (event) => {
 // ====================================================================
 
 function bubbleSort() {
-    let temp;
+  let temp;
 
-    for (let i = 0; i < listaProduto.length - 1; i++) {
-        for (let j = 0; j < listaProduto.length - i - 1; j++) {
-
-            if (listaProduto[j].preco > listaProduto[j + 1].preco) {
-                temp = listaProduto[j];
-                listaProduto[j] = listaProduto[j + 1];
-                listaProduto[j + 1] = temp;
-            }
-        }
+  for (let i = 0; i < listaProduto.length - 1; i++) {
+    for (let j = 0; j < listaProduto.length - i - 1; j++) {
+      if (listaProduto[j].preco > listaProduto[j + 1].preco) {
+        temp = listaProduto[j];
+        listaProduto[j] = listaProduto[j + 1];
+        listaProduto[j + 1] = temp;
+      }
     }
+  }
 
-    console.log("Bubble Crescente:", listaProduto);
-    mostrarListaProdutosOrdenada();
+  console.log("Bubble Crescente:", listaProduto);
+  mostrarListaProdutosOrdenada();
 }
 
 // ====================================================================
@@ -72,42 +72,44 @@ function bubbleSort() {
 // ====================================================================
 
 function descBubbleSort() {
-    let temp;
+  let temp;
 
-    for (let i = 0; i < listaProduto.length - 1; i++) {
-        for (let j = 0; j < listaProduto.length - i - 1; j++) {
-
-            if (listaProduto[j].preco < listaProduto[j + 1].preco) {
-                temp = listaProduto[j];
-                listaProduto[j] = listaProduto[j + 1];
-                listaProduto[j + 1] = temp;
-            }
-        }
+  for (let i = 0; i < listaProduto.length - 1; i++) {
+    for (let j = 0; j < listaProduto.length - i - 1; j++) {
+      if (listaProduto[j].preco < listaProduto[j + 1].preco) {
+        temp = listaProduto[j];
+        listaProduto[j] = listaProduto[j + 1];
+        listaProduto[j + 1] = temp;
+      }
     }
+  }
 
-    console.log("Bubble Decrescente:", listaProduto);
-    mostrarListaProdutosOrdenada();
+  console.log("Bubble Decrescente:", listaProduto);
+  mostrarListaProdutosOrdenada();
 }
 
 // ====================================================================
 // Bubble Sort Nome
 // ====================================================================
 
-function ordernarPorNomeBubleSort(){
-    let temp;
-    let n = listaProduto.length
+function ordernarPorNomeBubleSort() {
+  let temp;
+  let n = listaProduto.length;
 
-    for(let i = 0;  i < n - 1; i++ ){
-        for(let j = 0; j < n - i -1; j++){
-            if(listaProduto[j].nome.toLowerCase() > listaProduto[j+1].nome.toLowerCase()){
-                temp = listaProduto[j];
-                listaProduto[j] = listaProduto[j + 1];
-                listaProduto[j + 1] = temp;
-            }
-        }
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < n - i - 1; j++) {
+      if (
+        listaProduto[j].nome.toLowerCase() >
+        listaProduto[j + 1].nome.toLowerCase()
+      ) {
+        temp = listaProduto[j];
+        listaProduto[j] = listaProduto[j + 1];
+        listaProduto[j + 1] = temp;
+      }
     }
-    console.log("Produtos nomes :", listaProduto);
-    mostrarListaProdutosOrdenada()
+  }
+  console.log("Produtos nomes :", listaProduto);
+  mostrarListaProdutosOrdenada();
 }
 
 // ====================================================================
@@ -115,30 +117,29 @@ function ordernarPorNomeBubleSort(){
 // ====================================================================
 
 function quickSort(array, inicio, fim) {
-    if (inicio < fim) {
-        let pivo = particionar(array, inicio, fim);
+  if (inicio < fim) {
+    let pivo = particionar(array, inicio, fim);
 
-        quickSort(array, inicio, pivo - 1);
-        quickSort(array, pivo + 1, fim);
-    }
+    quickSort(array, inicio, pivo - 1);
+    quickSort(array, pivo + 1, fim);
+  }
 }
 
 function particionar(array, inicio, fim) {
-    let pivo = array[fim].preco;
-    let i = inicio - 1;
+  let pivo = array[fim].preco;
+  let i = inicio - 1;
 
-    for (let j = inicio; j < fim; j++) {
+  for (let j = inicio; j < fim; j++) {
+    if (array[j].preco < pivo) {
+      i++;
 
-        if (array[j].preco < pivo) {
-            i++;
-
-            [array[i], array[j]] = [array[j], array[i]];
-        }
+      [array[i], array[j]] = [array[j], array[i]];
     }
+  }
 
-    [array[i + 1], array[fim]] = [array[fim], array[i + 1]];
+  [array[i + 1], array[fim]] = [array[fim], array[i + 1]];
 
-    return i + 1;
+  return i + 1;
 }
 
 // ====================================================================
@@ -146,127 +147,133 @@ function particionar(array, inicio, fim) {
 // ====================================================================
 
 function quickSortDesc(array, inicio, fim) {
-    if (inicio < fim) {
-        let pivo = particionarDesc(array, inicio, fim);
+  if (inicio < fim) {
+    let pivo = particionarDesc(array, inicio, fim);
 
-        quickSortDesc(array, inicio, pivo - 1);
-        quickSortDesc(array, pivo + 1, fim);
-    }
+    quickSortDesc(array, inicio, pivo - 1);
+    quickSortDesc(array, pivo + 1, fim);
+  }
 }
 
 function particionarDesc(array, inicio, fim) {
-    let pivo = array[fim].preco;
-    let i = inicio - 1;
+  let pivo = array[fim].preco;
+  let i = inicio - 1;
 
-    for (let j = inicio; j < fim; j++) {
+  for (let j = inicio; j < fim; j++) {
+    if (array[j].preco > pivo) {
+      i++;
 
-        if (array[j].preco > pivo) {
-            i++;
-
-            [array[i], array[j]] = [array[j], array[i]];
-        }
+      [array[i], array[j]] = [array[j], array[i]];
     }
+  }
 
-    [array[i + 1], array[fim]] = [array[fim], array[i + 1]];
+  [array[i + 1], array[fim]] = [array[fim], array[i + 1]];
 
-    return i + 1;
+  return i + 1;
+}
+
+//====================================================================
+//  Função de Comparação (usada só pelo Merge Sort, decide preco ou nome)
+//====================================================================
+// Retorna negativo -> produtoA vem ANTES de produtoB
+// Retorna positivo -> produtoA vem DEPOIS de produtoB
+// Retorna zero     -> estão empatados
+
+function comparar(produtoA, produtoB, criterio) {
+  if (criterio === "nome") {
+    return produtoA.nome.localeCompare(produtoB.nome);
+  }
+  return produtoA.preco - produtoB.preco;
 }
 
 //====================================================================
 //  Merge Sort Crescente
 //====================================================================
 
-function mergeSort(array) {
+function mergeSort(array, criterio = "preco") {
+  if (array.length <= 1) {
+    return array;
+  }
 
-    if (array.length <= 1) {
-        return array;
-    }
+  const meio = Math.floor(array.length / 2);
 
-    const meio = Math.floor(array.length / 2);
+  const esquerda = mergeSort(array.slice(0, meio), criterio);
+  const direita = mergeSort(array.slice(meio), criterio);
 
-    const esquerda = mergeSort(array.slice(0, meio));
-    const direita = mergeSort(array.slice(meio));
-
-    return merge(esquerda, direita);
+  return merge(esquerda, direita, criterio);
 }
 
-function merge(esquerda, direita) {
+function merge(esquerda, direita, criterio) {
+  let resultado = [];
+  let i = 0;
+  let j = 0;
 
-    let resultado = [];
-    let i = 0;
-    let j = 0;
-
-    while (i < esquerda.length && j < direita.length) {
-
-        if (esquerda[i].preco <= direita[j].preco) {
-            resultado.push(esquerda[i]);
-            i++;
-        } else {
-            resultado.push(direita[j]);
-            j++;
-        }
+  while (i < esquerda.length && j < direita.length) {
+    if (comparar(esquerda[i], direita[j], criterio) <= 0) {
+      resultado.push(esquerda[i]);
+      i++;
+    } else {
+      resultado.push(direita[j]);
+      j++;
     }
+  }
 
-    while (i < esquerda.length) {
-        resultado.push(esquerda[i]);
-        i++;
-    }
+  while (i < esquerda.length) {
+    resultado.push(esquerda[i]);
+    i++;
+  }
 
-    while (j < direita.length) {
-        resultado.push(direita[j]);
-        j++;
-    }
+  while (j < direita.length) {
+    resultado.push(direita[j]);
+    j++;
+  }
 
-    return resultado;
+  return resultado;
 }
 
 // ====================================================================
 // Decrescrente Merge
 // ====================================================================
 
+function mergeSortDesc(array, criterio = "preco") {
+  if (array.length <= 1) {
+    return array;
+  }
 
-function mergeSortDesc(array) {
+  const meio = Math.floor(array.length / 2);
 
-    if (array.length <= 1) {
-        return array;
-    }
+  const esquerda = mergeSortDesc(array.slice(0, meio), criterio);
+  const direita = mergeSortDesc(array.slice(meio), criterio);
 
-    const meio = Math.floor(array.length / 2);
-
-    const esquerda = mergeSortDesc(array.slice(0, meio));
-    const direita = mergeSortDesc(array.slice(meio));
-
-    return mergeDesc(esquerda, direita);
+  return mergeDesc(esquerda, direita, criterio);
 }
 
-function mergeDesc(esquerda, direita) {
+function mergeDesc(esquerda, direita, criterio) {
+  let resultado = [];
+  let i = 0;
+  let j = 0;
 
-    let resultado = [];
-    let i = 0;
-    let j = 0;
-
-    while (i < esquerda.length && j < direita.length) {
-
-        if (esquerda[i].preco >= direita[j].preco) {
-            resultado.push(esquerda[i]);
-            i++;
-        } else {
-            resultado.push(direita[j]);
-            j++;
-        }
+  while (i < esquerda.length && j < direita.length) {
+    if (comparar(esquerda[i], direita[j], criterio) >= 0) {
+      resultado.push(esquerda[i]);
+      i++;
+    } else {
+      resultado.push(direita[j]);
+      j++;
     }
+  }
 
-    while (i < esquerda.length) {
-        resultado.push(esquerda[i]);
-        i++;
-    }
+  while (i < esquerda.length) {
+    resultado.push(esquerda[i]);
+    i++;
+  }
 
-    while (j < direita.length) {
-        resultado.push(direita[j]);
-        j++;
-    }
+  while (j < direita.length) {
+    resultado.push(direita[j]);
+    j++;
+  }
 
-    return resultado;
+  return resultado;
 }
 
 // ====================================================================
@@ -274,47 +281,52 @@ function mergeDesc(esquerda, direita) {
 // ====================================================================
 
 crescBubble.addEventListener("click", () => {
-    bubbleSort();
+  bubbleSort();
 });
 
 descBubble.addEventListener("click", () => {
-    descBubbleSort();
+  descBubbleSort();
 });
 
 crescQuick.addEventListener("click", () => {
-    quickSort(listaProduto, 0, listaProduto.length - 1);
-    mostrarListaProdutosOrdenada();
+  quickSort(listaProduto, 0, listaProduto.length - 1);
+  mostrarListaProdutosOrdenada();
 });
 
 descQuick.addEventListener("click", () => {
-    quickSortDesc(listaProduto, 0, listaProduto.length - 1);
-    mostrarListaProdutosOrdenada();
+  quickSortDesc(listaProduto, 0, listaProduto.length - 1);
+  mostrarListaProdutosOrdenada();
 });
 
-ordenarNome.addEventListener("click", ()=>{
-    ordernarPorNomeBubleSort()
-    
-})
+ordenarNome.addEventListener("click", () => {
+  ordernarPorNomeBubleSort();
+});
 
 cresMerge.addEventListener("click", () => {
+  const ordenado = mergeSort([...listaProduto]);
 
-    const ordenado = mergeSort([...listaProduto]);
+  listaProduto.length = 0;
+  listaProduto.push(...ordenado);
 
-    listaProduto.length = 0;
-    listaProduto.push(...ordenado);
-
-    mostrarListaProdutosOrdenada();
+  mostrarListaProdutosOrdenada();
 });
 
-
 descMerge.addEventListener("click", () => {
+  const ordenado = mergeSortDesc([...listaProduto]);
 
-    const ordenado = mergeSortDesc([...listaProduto]);
+  listaProduto.length = 0;
+  listaProduto.push(...ordenado);
 
-    listaProduto.length = 0;
-    listaProduto.push(...ordenado);
+  mostrarListaProdutosOrdenada();
+});
 
-    mostrarListaProdutosOrdenada();
+nomeMerge.addEventListener("click", () => {
+  const ordenado = mergeSort([...listaProduto], "nome");
+
+  listaProduto.length = 0;
+  listaProduto.push(...ordenado);
+
+  mostrarListaProdutosOrdenada();
 });
 
 // ====================================================================
@@ -322,22 +334,21 @@ descMerge.addEventListener("click", () => {
 // ====================================================================
 
 function mostrarListaProdutosOrdenada() {
-    divProduto.innerHTML = "";
+  divProduto.innerHTML = "";
 
-    listaProduto.forEach((produto) => {
+  listaProduto.forEach((produto) => {
+    const div = document.createElement("div");
+    div.classList.add("produto");
 
-        const div = document.createElement("div");
-        div.classList.add("produto");
+    const nomeProduto = document.createElement("h2");
+    const precoProduto = document.createElement("p");
 
-        const nomeProduto = document.createElement("h2");
-        const precoProduto = document.createElement("p");
+    nomeProduto.textContent = produto.nome;
+    precoProduto.textContent = `R$ ${produto.preco}`;
 
-        nomeProduto.textContent = produto.nome;
-        precoProduto.textContent = `R$ ${produto.preco}`;
+    div.appendChild(nomeProduto);
+    div.appendChild(precoProduto);
 
-        div.appendChild(nomeProduto);
-        div.appendChild(precoProduto);
-
-        divProduto.appendChild(div);
-    });
+    divProduto.appendChild(div);
+  });
 }
